@@ -140,6 +140,15 @@
       "has_script": false
     },
     {
+      "id": "yanchixia-short-term/SKILL.md",
+      "name": "yanchixia-short-term",
+      "description": "燕赤霞短线打板体系 — 一进二/二进三/反包/弱转强/竞价/分歧转一致/涨停金凤凰。基于抖音口播稿蒸馏，适用于A股短线打板、龙头战法、情绪周期判断。",
+      "domain": "yanchixia-short-term",
+      "trigger_phrases": [],
+      "path": "skills/yanchixia-short-term/SKILL.md",
+      "has_script": false
+    },
+    {
       "id": "yeren-trading-system/SKILL.md",
       "name": "yeren-trading-system",
       "description": "野人交易系统。情绪周期+题材龙头+短线博弈+波段操作+仓位管理+人性博弈的完整交易方法论，含一肉三吃、扶老太太下楼梯、二次回踩、弱转强等战法，以及量化应对、洗盘出货识别。",
