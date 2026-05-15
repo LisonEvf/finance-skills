@@ -1,0 +1,32 @@
+{
+  "name": "finance-skills",
+  "owner": {
+    "name": "LisonEvf",
+    "email": "lisonevf@gmail.com"
+  },
+  "metadata": {
+    "description": "Finance and trading skills for AI coding tools. Supports Claude Code, OpenClaw, and Hermes. Includes market data, backtesting, technical analysis, portfolio management, and code review.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "finance-trading",
+      "description": "Collection of finance and trading skills for market data, strategy backtesting, technical analysis, and portfolio risk management",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/_query/query-skills",
+        "./skills/trading/market-data",
+        "./skills/trading/backtest-strategy",
+        "./skills/trading/technical-analysis",
+        "./skills/trading/strategy-development",
+        "./skills/trading/portfolio-risk",
+        "./skills/data/data-cleaning",
+        "./skills/analysis/report-generation",
+        "./skills/analysis/visualization",
+        "./skills/development/code-review-finance",
+        "./skills/development/doc-generation"
+      ]
+    }
+  ]
+}

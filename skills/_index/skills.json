@@ -1,0 +1,134 @@
+{
+  "marketplace": "finance-skills",
+  "version": "1.0.0",
+  "last_updated": "2026-05-15",
+  "description": "Finance and trading skills collection for AI coding tools",
+  "platforms": [
+    "claude-code",
+    "openclaw",
+    "hermes"
+  ],
+  "domains": {
+    "trading": {
+      "name": "Trading",
+      "description": "Skills for trading strategies, market data, and backtesting"
+    },
+    "data": {
+      "name": "Data",
+      "description": "Skills for data fetching, cleaning, and management"
+    },
+    "analysis": {
+      "name": "Analysis",
+      "description": "Skills for financial analysis, reporting, and visualization"
+    },
+    "development": {
+      "name": "Development",
+      "description": "Skills for code review and documentation in finance contexts"
+    },
+    "_query": {
+      "name": "System",
+      "description": "Meta-skills for marketplace operation and discovery"
+    }
+  },
+  "skills": [
+    {
+      "id": "_query/query-skills",
+      "name": "query-skills",
+      "description": "Queries and discovers available skills in the finance-skills marketplace. Searches by keyword, domain, or trigger phrase. Use when the user asks what skills are available, wants to find a skill for a task, or needs to discover capabilities.",
+      "domain": "_query",
+      "trigger_phrases": [],
+      "path": "skills/_query/query-skills/SKILL.md",
+      "has_script": true
+    },
+    {
+      "id": "analysis/report-generation",
+      "name": "report-generation",
+      "description": "Generates structured trading performance reports. Includes performance metrics summary, equity curve, trade-by-trade log, monthly returns heatmap, and comparative benchmark analysis. Trigger when the user wants a summary or report of trading results.",
+      "domain": "analysis",
+      "trigger_phrases": [],
+      "path": "skills/analysis/report-generation/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "analysis/visualization",
+      "name": "visualization",
+      "description": "Creates financial charts and visualizations. Supports candlestick charts, equity curves, indicator overlays, correlation heatmaps, and distribution plots. Trigger when the user wants to visualize financial data or trading results.",
+      "domain": "analysis",
+      "trigger_phrases": [],
+      "path": "skills/analysis/visualization/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "data/data-cleaning",
+      "name": "data-cleaning",
+      "description": "Cleans and preprocesses financial time series data. Handles missing values, outliers, corporate actions (splits, dividends), date alignment, and data quality checks. Trigger when the user has messy financial data or needs to prepare data for analysis.",
+      "domain": "data",
+      "trigger_phrases": [],
+      "path": "skills/data/data-cleaning/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "development/code-review-finance",
+      "name": "code-review-finance",
+      "description": "Reviews code with awareness of financial domain pitfalls: lookahead bias, data leakage, proper decimal handling, survivorship bias, overfitting, and correct backtesting methodology. Trigger when the user requests code review of trading or financial code.",
+      "domain": "development",
+      "trigger_phrases": [],
+      "path": "skills/development/code-review-finance/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "development/doc-generation",
+      "name": "doc-generation",
+      "description": "Generates documentation for trading and financial code: strategy documentation, API references, usage examples, README files, and inline code comments. Trigger when the user wants to document trading code or generate project documentation.",
+      "domain": "development",
+      "trigger_phrases": [],
+      "path": "skills/development/doc-generation/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "trading/backtest-strategy",
+      "name": "backtest-strategy",
+      "description": "Runs backtests on trading strategies using historical market data. Calculates performance metrics including Sharpe ratio, maximum drawdown, win rate, total return, and generates equity curves. Trigger when the user requests backtesting, strategy simulation, or performance evaluation.",
+      "domain": "trading",
+      "trigger_phrases": [],
+      "path": "skills/trading/backtest-strategy/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "trading/market-data",
+      "name": "market-data",
+      "description": "Fetches and processes real-time and historical stock market data from TDX protocol servers. Provides K-line data at multiple intervals, real-time quotes, and market overviews. Trigger when the user requests stock prices, market data, or financial instrument data.",
+      "domain": "trading",
+      "trigger_phrases": [],
+      "path": "skills/trading/market-data/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "trading/portfolio-risk",
+      "name": "portfolio-risk",
+      "description": "Analyzes portfolio risk and performance metrics. Computes Value at Risk (VaR), Sharpe ratio, Sortino ratio, beta, correlation matrices, drawdown analysis, and position sizing recommendations. Trigger when the user requests risk analysis, portfolio optimization, or performance attribution.",
+      "domain": "trading",
+      "trigger_phrases": [],
+      "path": "skills/trading/portfolio-risk/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "trading/strategy-development",
+      "name": "strategy-development",
+      "description": "Designs and implements new trading strategies. Covers signal generation, entry/exit logic, position sizing, and risk management rules. Trigger when the user wants to create, modify, or formalize a trading strategy.",
+      "domain": "trading",
+      "trigger_phrases": [],
+      "path": "skills/trading/strategy-development/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "trading/technical-analysis",
+      "name": "technical-analysis",
+      "description": "Computes technical indicators for stock data including MACD, RSI, moving averages, Bollinger Bands, ATR, and volume analysis. Generates trading signals based on indicator conditions. Trigger when the user requests technical indicators, chart patterns, or signal calculations.",
+      "domain": "trading",
+      "trigger_phrases": [],
+      "path": "skills/trading/technical-analysis/SKILL.md",
+      "has_script": false
+    }
+  ]
+}
