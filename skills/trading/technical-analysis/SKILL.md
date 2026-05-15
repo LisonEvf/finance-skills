@@ -1,38 +1,44 @@
 ---
 name: technical-analysis
 description: Computes technical indicators for stock data including MACD, RSI, moving averages, Bollinger Bands, ATR, and volume analysis. Generates trading signals based on indicator conditions. Trigger when the user requests technical indicators, chart patterns, or signal calculations.
+metadata:
+  hermes:
+    tags: [technical-analysis, indicators, MACD, RSI, signals]
+    category: trading
+    requires_toolsets: [terminal]
 ---
 
 # Technical Analysis
 
 Computes and interprets technical indicators for financial time series data.
 
+## Real Code Reference
+
+- `tradinglearn/utils/technical_indicators.py` — `calculate_macd()`, `calculate_ema()`, `calculate_sma()`
+- `tradinglearn/strategies/macd_strategy.py` — `MACDStrategy.generate_signals()` with golden-cross/dead-cross logic
+- `tradinglearn/pytdx2/macd_golden_cross.py` — A-share MACD golden cross scanner
+
 ## Supported Indicators
 
 - **Trend**: SMA, EMA, WMA, MACD, Parabolic SAR, ADX
 - **Momentum**: RSI, Stochastic Oscillator, Williams %R, ROC, CCI
-- **Volatility**: Bollinger Bands, ATR, Keltner Channels, Standard Deviation
+- **Volatility**: Bollinger Bands, ATR, Keltner Channels
 - **Volume**: OBV, Volume Profile, Money Flow Index, VWAP
-- **Patterns**: Doji, Hammer, Engulfing, Morning/Evening Star (basic candlestick patterns)
+- **Patterns**: Doji, Hammer, Engulfing, Morning/Evening Star
 
 ## Typical Workflow
 
-1. Fetch K-line data for the target stock
-2. Compute the requested indicator(s) on the price series
+1. Fetch K-line data via `fetch_stock_data(ticker)` or `QuotationClient.get_KLine_data()`
+2. Compute indicators with existing functions in `utils/technical_indicators.py`
 3. Generate signals: crossover events, overbought/oversold thresholds, divergence detection
-4. Return results with brief interpretation
+4. Return DataFrame with indicator columns + signal columns
 
 ## Usage
 
 ```python
-import pandas as pd
-import numpy as np
+from utils.technical_indicators import calculate_macd, calculate_ema, calculate_sma
 
-def compute_macd(close: pd.Series, fast=12, slow=26, signal=9):
-    ema_fast = close.ewm(span=fast).mean()
-    ema_slow = close.ewm(span=slow).mean()
-    macd_line = ema_fast - ema_slow
-    signal_line = macd_line.ewm(span=signal).mean()
-    histogram = macd_line - signal_line
-    return macd_line, signal_line, histogram
+macd_df = calculate_macd(data, fast_period=12, slow_period=26, signal_period=9)
+# Returns DataFrame with MACD, Signal, Histogram columns
+signal = macd_df['MACD'] > macd_df['Signal']  # Golden cross condition
 ```

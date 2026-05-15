@@ -1,41 +1,62 @@
 # Hermes Integration
 
-[Hermes](https://github.com/nicholasgriffintn/hermes) is a multi-agent AI framework. This document describes how to consume finance-skills on Hermes.
+[Hermes](https://github.com/NousResearch/hermes-agent) natively supports SKILL.md files. The finance-skills marketplace is directly compatible — no conversion needed.
 
-## Skill Format Compatibility
+## Installation
 
-Hermes may use a different skill/agent definition format than Claude Code. The platform-agnostic skills index at `skills/_index/skills.json` serves as the canonical skill registry.
+### Method 1: Via external_dirs (recommended)
 
-## Integration Options
+Add to `~/.hermes/config.yaml`:
 
-### Option 1: Convert SKILL.md to Hermes agent format
-
-Each `SKILL.md` contains a YAML frontmatter with `name` and `description`, plus detailed instructions. These can be mapped to Hermes agent definitions.
-
-### Option 2: Use the skills index
-
-```python
-import json
-
-with open("skills/_index/skills.json") as f:
-    index = json.load(f)
-
-for skill in index["skills"]:
-    print(f"Agent: {skill['name']}")
-    print(f"Prompt: {skill['description']}")
-    print(f"Path: {skill['path']}")
+```yaml
+skills:
+  external_dirs:
+    - ~/.hermes/skills
+    - /path/to/finance-skills/skills
 ```
 
-### Option 3: Query via CLI
+Replace `/path/to/finance-skills/skills` with your actual clone path.
+
+All 11 skills appear as native Hermes skills with `/skill-name` slash commands.
+
+### Method 2: Symlink into Hermes skills directory
 
 ```bash
-python skills/_query/scripts/query_skills.py --list-all --json
+# Create category symlinks
+ln -s /path/to/finance-skills/skills/trading ~/.hermes/skills/finance-trading
+ln -s /path/to/finance-skills/skills/data ~/.hermes/skills/finance-data
+ln -s /path/to/finance-skills/skills/analysis ~/.hermes/skills/finance-analysis
+ln -s /path/to/finance-skills/skills/development ~/.hermes/skills/finance-development
 ```
 
-## TODO
+### Method 3: Copy into Hermes
 
-- [ ] Verify Hermes's exact agent definition format
-- [ ] Create a conversion script from SKILL.md to Hermes format
-- [ ] Add Hermes installation documentation
+```bash
+cp -r /path/to/finance-skills/skills/trading ~/.hermes/skills/finance-trading
+```
 
-If you use Hermes and know its format, contributions are welcome.
+## Hermes-Specific Features
+
+All finance-skills include `metadata.hermes.*` in their SKILL.md frontmatter:
+
+```yaml
+metadata:
+  hermes:
+    tags: [tag1, tag2]
+    category: trading
+    requires_toolsets: [terminal]   # optional
+    config:                          # optional
+      - key: setting.key
+        description: "What this controls"
+        default: "value"
+```
+
+This enables Hermes features like:
+- `/skill-name` slash commands
+- Tag-based skill filtering
+- Toolset-conditioned activation (`requires_toolsets`)
+- User-configurable skill settings (`config`)
+
+## Skill Discovery
+
+In Hermes, ask: "What finance skills do you have?" — Hermes reads SKILL.md descriptions and matches via its own intent routing.

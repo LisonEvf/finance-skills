@@ -1,6 +1,10 @@
 ---
 name: query-skills
 description: Queries and discovers available skills in the finance-skills marketplace. Searches by keyword, domain, or trigger phrase. Use when the user asks what skills are available, wants to find a skill for a task, or needs to discover capabilities.
+metadata:
+  hermes:
+    tags: [skill-discovery, marketplace, meta]
+    category: system
 ---
 
 # Query Skills

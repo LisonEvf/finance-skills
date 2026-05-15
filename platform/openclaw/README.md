@@ -1,20 +1,44 @@
 # OpenClaw Integration
 
-[OpenClaw](https://github.com/nicholasgriffintn/openclaw) is an AI coding agent that supports skill-based extensions. This document describes how to consume finance-skills on OpenClaw.
+[OpenClaw](https://github.com/nicholasgriffintn/openclaw) uses the same SKILL.md convention as Claude Code and Hermes. The finance-skills skills are directly compatible.
 
-## Skill Format Compatibility
+## Installation
 
-OpenClaw's skill format may differ from Claude Code's `SKILL.md`. This marketplace provides a platform-agnostic skills index at `skills/_index/skills.json` that any tool can consume.
+### Method 1: Direct copy
 
-## Integration Options
+```bash
+cp -r /path/to/finance-skills/skills/trading ~/.openclaw/skills/
+cp -r /path/to/finance-skills/skills/data ~/.openclaw/skills/
+cp -r /path/to/finance-skills/skills/analysis ~/.openclaw/skills/
+cp -r /path/to/finance-skills/skills/development ~/.openclaw/skills/
+```
 
-### Option 1: Direct SKILL.md consumption
+### Method 2: Via OpenClaw skills config
 
-If OpenClaw supports Claude Code's `SKILL.md` format, clone the repo and point OpenClaw to the `skills/` directory.
+Add to `~/.openclaw/config.yaml`:
 
-### Option 2: Index-based adapter
+```yaml
+skills:
+  entries:
+    - path: /path/to/finance-skills/skills/trading
+    - path: /path/to/finance-skills/skills/data
+    - path: /path/to/finance-skills/skills/analysis
+    - path: /path/to/finance-skills/skills/development
+```
 
-Use `skills/_index/skills.json` to build an adapter:
+### Migrate to Hermes
+
+If migrating from OpenClaw to Hermes, the Hermes migration script handles skill transfer automatically:
+
+```bash
+python hermes-agent/optional-skills/migration/openclaw-migration/scripts/openclaw_to_hermes.py
+```
+
+Select the "skills" migration option to copy all OpenClaw skills (including finance-skills) into `~/.hermes/skills/openclaw-imports/`.
+
+## Note
+
+If OpenClaw's skill format differs from the standard SKILL.md, use `skills/_index/skills.json` as the canonical registry and write a small adapter script to convert:
 
 ```python
 import json
@@ -23,19 +47,10 @@ with open("skills/_index/skills.json") as f:
     index = json.load(f)
 
 for skill in index["skills"]:
-    print(f"[{skill['domain']}] {skill['name']}: {skill['description']}")
+    name = skill["name"]
+    description = skill["description"]
+    path = skill["path"]
+    # Convert to OpenClaw format as needed
 ```
 
-### Option 3: Query via script
-
-```bash
-python skills/_query/scripts/query_skills.py --keyword "backtest" --json
-```
-
-## TODO
-
-- [ ] Verify OpenClaw's exact skill/plugin format
-- [ ] Create OpenClaw-specific manifest if needed
-- [ ] Add OpenClaw installation documentation
-
-Contributions welcome — if you use OpenClaw and know its skill format, please submit a PR.
+Contributions to improve OpenClaw integration are welcome.

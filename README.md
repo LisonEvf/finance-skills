@@ -27,11 +27,33 @@ Or manually add to `~/.claude/settings.json`:
 }
 ```
 
+### Hermes
+
+```bash
+git clone https://github.com/LisonEvf/finance-skills.git
+```
+
+Add to `~/.hermes/config.yaml`:
+```yaml
+skills:
+  external_dirs:
+    - /path/to/finance-skills/skills
+```
+
+### OpenClaw
+
+```bash
+cp -r finance-skills/skills/trading ~/.openclaw/skills/
+cp -r finance-skills/skills/data ~/.openclaw/skills/
+cp -r finance-skills/skills/analysis ~/.openclaw/skills/
+cp -r finance-skills/skills/development ~/.openclaw/skills/
+```
+
 ### Other Platforms
 
 See [platform/claude-code/](platform/claude-code/), [platform/openclaw/](platform/openclaw/), [platform/hermes/](platform/hermes/).
 
-## Available Skills
+## Available Skills (13)
 
 | Domain | Skill | Description |
 |--------|-------|-------------|
@@ -41,6 +63,8 @@ See [platform/claude-code/](platform/claude-code/), [platform/openclaw/](platfor
 | Trading | technical-analysis | Compute MACD, RSI, Bollinger Bands, and more |
 | Trading | strategy-development | Design and implement new trading strategies |
 | Trading | portfolio-risk | Analyze risk metrics, VaR, position sizing |
+| Trading | gelan-trinity-trading | 格兰书院三位一体交易系统 (MA+Structure+Timeframe) |
+| Trading | yeren-trading-system | 野人交易系统 (Sentiment+Leading Stock+Swing) |
 | Data | data-cleaning | Clean financial data, handle missing values, adjust for splits |
 | Analysis | report-generation | Generate structured trading performance reports |
 | Analysis | visualization | Create candlestick charts, equity curves, heatmaps |

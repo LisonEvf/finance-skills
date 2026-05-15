@@ -70,7 +70,7 @@
     {
       "id": "development/code-review-finance",
       "name": "code-review-finance",
-      "description": "Reviews code with awareness of financial domain pitfalls: lookahead bias, data leakage, proper decimal handling, survivorship bias, overfitting, and correct backtesting methodology. Trigger when the user requests code review of trading or financial code.",
+      "description": "\"Review strictness level (lenient, normal, strict)\"",
       "domain": "development",
       "trigger_phrases": [],
       "path": "skills/development/code-review-finance/SKILL.md",
@@ -83,6 +83,15 @@
       "domain": "development",
       "trigger_phrases": [],
       "path": "skills/development/doc-generation/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "gelan-trinity-trading/SKILL.md",
+      "name": "gelan-trinity-trading",
+      "description": "格兰书院三位一体交易系统。均线(55+233)+结构(ABCD)+时空(级别嵌套)的完整交易方法论，含仓位管理、做T/加仓抉择、止盈止损、集合竞价、主涨段判断、关键K、维科夫法。",
+      "domain": "gelan-trinity-trading",
+      "trigger_phrases": [],
+      "path": "skills/gelan-trinity-trading/SKILL.md",
       "has_script": false
     },
     {
@@ -128,6 +137,15 @@
       "domain": "trading",
       "trigger_phrases": [],
       "path": "skills/trading/technical-analysis/SKILL.md",
+      "has_script": false
+    },
+    {
+      "id": "yeren-trading-system/SKILL.md",
+      "name": "yeren-trading-system",
+      "description": "野人交易系统。情绪周期+题材龙头+短线博弈+波段操作+仓位管理+人性博弈的完整交易方法论，含一肉三吃、扶老太太下楼梯、二次回踩、弱转强等战法，以及量化应对、洗盘出货识别。",
+      "domain": "yeren-trading-system",
+      "trigger_phrases": [],
+      "path": "skills/yeren-trading-system/SKILL.md",
       "has_script": false
     }
   ]

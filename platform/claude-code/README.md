@@ -1,10 +1,10 @@
 # Claude Code Integration
 
-Claude Code natively supports this marketplace. The repository's `.claude-plugin/marketplace.json` and `SKILL.md` files follow Claude Code's standard format.
+Claude Code natively supports this marketplace via `.claude-plugin/marketplace.json`.
 
 ## Installation
 
-### Method 1: Auto-install script
+### Method 1: Auto-install
 
 ```bash
 git clone https://github.com/LisonEvf/finance-skills.git
@@ -12,9 +12,7 @@ cd finance-skills
 python scripts/install.py
 ```
 
-This adds the marketplace to `~/.claude/settings.json` and enables the `finance-trading` plugin.
-
-### Method 2: Manual configuration
+### Method 2: GitHub marketplace (recommended for users)
 
 Add to `~/.claude/settings.json`:
 
@@ -52,12 +50,28 @@ Add to `~/.claude/settings.json`:
 }
 ```
 
-Then restart Claude Code or run `/doctor` to reload plugins.
+Restart Claude Code or run `/doctor` to reload.
 
-## Available Commands
+## Skill Discovery
 
-Once installed, Claude Code automatically discovers all skills. You can ask:
+Once installed, all 11 skills are auto-discovered. Try:
 
-- "What skills are available?" → triggers `query-skills`
-- "Backtest my MACD strategy" → triggers `backtest-strategy`
-- "Calculate RSI for 000001" → triggers `technical-analysis`
+- "What skills do you have?" → `query-skills`
+- "Backtest my MACD strategy" → `backtest-strategy`
+- "Fetch K-line data for 000001" → `market-data`
+
+## Skill Format
+
+Each skill follows the standard Claude Code `SKILL.md` format with YAML frontmatter:
+
+```yaml
+---
+name: my-skill
+description: When to trigger this skill and what it does
+metadata:
+  hermes:
+    tags: [tag1, tag2]
+    category: trading
+---
+# Skill body
+```
